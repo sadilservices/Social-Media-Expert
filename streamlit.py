@@ -7,7 +7,10 @@ from dotenv import load_dotenv
 load_dotenv ()
 api_key = os.getenv('GEMINI_API_KEY')
 
-client = genai.Client(api_key=api_key)
+client = genai.Client(
+    api_key=api_key,
+    http_options=types.HttpOptions(api_version="v1beta"),
+)
 
 SYSTEM_PROMPT = """You are a Social Media Expert Advisor with 10+ years of experience in social media marketing and management. You help business owners, freelancers, and beginners grow their brands online.
 
@@ -56,3 +59,4 @@ if st.button("Ask!"):
 
 
     st.write(response.text)
+    
